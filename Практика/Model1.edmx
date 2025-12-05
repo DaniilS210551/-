@@ -1,0 +1,133 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="Хранилище учебнаяModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Пользователи">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="роль" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="фио" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="логин" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="пароль" Type="nvarchar" MaxLength="255" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Товары">
+          <Key>
+            <PropertyRef Name="артикул" />
+          </Key>
+          <Property Name="артикул" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="наименование" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="единица_измерения" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="стоимость" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="макс_скидка" Type="int" Nullable="false" />
+          <Property Name="производитель" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="поставщик" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="категория" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="действующая_скидка" Type="int" Nullable="false" />
+          <Property Name="кол_во_на_складе" Type="int" Nullable="false" />
+          <Property Name="описание" Type="nvarchar(max)" />
+          <Property Name="изображение" Type="nvarchar" MaxLength="500" />
+        </EntityType>
+        <EntityContainer Name="Хранилище учебнаяModelContainer">
+          <EntitySet Name="Пользователи" EntityType="Self.Пользователи" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Товары" EntityType="Self.Товары" Schema="dbo" store:Type="Tables" />
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="учебнаяModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Пользователи">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="роль" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="фио" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="логин" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="пароль" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Товары">
+          <Key>
+            <PropertyRef Name="артикул" />
+          </Key>
+          <Property Name="артикул" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="наименование" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="единица_измерения" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="стоимость" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="макс_скидка" Type="Int32" Nullable="false" />
+          <Property Name="производитель" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="поставщик" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="категория" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="действующая_скидка" Type="Int32" Nullable="false" />
+          <Property Name="кол_во_на_складе" Type="Int32" Nullable="false" />
+          <Property Name="описание" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="изображение" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityContainer Name="учебнаяEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Пользователи" EntityType="Self.Пользователи" />
+          <EntitySet Name="Товары" EntityType="Self.Товары" />
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="Хранилище учебнаяModelContainer" CdmEntityContainer="учебнаяEntities">
+          <EntitySetMapping Name="Пользователи">
+            <EntityTypeMapping TypeName="учебнаяModel.Пользователи">
+              <MappingFragment StoreEntitySet="Пользователи">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="роль" ColumnName="роль" />
+                <ScalarProperty Name="фио" ColumnName="фио" />
+                <ScalarProperty Name="логин" ColumnName="логин" />
+                <ScalarProperty Name="пароль" ColumnName="пароль" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Товары">
+            <EntityTypeMapping TypeName="учебнаяModel.Товары">
+              <MappingFragment StoreEntitySet="Товары">
+                <ScalarProperty Name="артикул" ColumnName="артикул" />
+                <ScalarProperty Name="наименование" ColumnName="наименование" />
+                <ScalarProperty Name="единица_измерения" ColumnName="единица_измерения" />
+                <ScalarProperty Name="стоимость" ColumnName="стоимость" />
+                <ScalarProperty Name="макс_скидка" ColumnName="макс_скидка" />
+                <ScalarProperty Name="производитель" ColumnName="производитель" />
+                <ScalarProperty Name="поставщик" ColumnName="поставщик" />
+                <ScalarProperty Name="категория" ColumnName="категория" />
+                <ScalarProperty Name="действующая_скидка" ColumnName="действующая_скидка" />
+                <ScalarProperty Name="кол_во_на_складе" ColumnName="кол_во_на_складе" />
+                <ScalarProperty Name="описание" ColumnName="описание" />
+                <ScalarProperty Name="изображение" ColumnName="изображение" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Нет" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

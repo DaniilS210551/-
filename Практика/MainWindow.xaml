@@ -1,0 +1,314 @@
+﻿<Window x:Class="Практика.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Практика"
+        mc:Ignorable="d"
+        Title="Система управления - Авторизация" Height="660" Width="900"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        WindowStyle="SingleBorderWindow">
+
+    <Window.Resources>
+        <!-- Основные стили -->
+        <Style TargetType="Button">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Height" Value="50"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+
+        <!-- Стиль для TextBox с черным текстом -->
+        <Style TargetType="TextBox">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Height" Value="45"/>
+            <Setter Property="Foreground" Value="Black"/>
+            <!-- Черный цвет вводимого текста -->
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#FF4CAF50"/>
+            <Setter Property="BorderThickness" Value="2"/>
+            <Setter Property="Padding" Value="15"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="CaretBrush" Value="Black"/>
+            <!-- Черный цвет курсора -->
+        </Style>
+
+        <!-- Стиль для PasswordBox с черным текстом -->
+        <Style TargetType="PasswordBox">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Height" Value="45"/>
+            <Setter Property="Foreground" Value="Black"/>
+            <!-- Черный цвет для точек пароля -->
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#FF4CAF50"/>
+            <Setter Property="BorderThickness" Value="2"/>
+            <Setter Property="Padding" Value="15"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#FF2D5016"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="Margin" Value="0,0,0,5"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Background="White">
+        <!-- Левая панель с логотипом/описанием -->
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="1.5*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Левая панель (зеленая) -->
+        <Border Grid.Column="0" Background="#FF4CAF50">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="40">
+                <!-- Логотип -->
+                <Border Width="120" Height="120" 
+                        Background="White" 
+                        CornerRadius="60"
+                        Margin="0,0,0,30">
+                    <TextBlock Text="🌿" 
+                               FontSize="60" 
+                               HorizontalAlignment="Center" 
+                               VerticalAlignment="Center"/>
+                </Border>
+
+                <!-- Заголовок -->
+                <TextBlock Text="Система управления" 
+                           FontSize="32" 
+                           FontWeight="Bold" 
+                           Foreground="White"
+                           HorizontalAlignment="Center"
+                           TextAlignment="Center"
+                           Margin="0,0,0,10"/>
+
+                <!-- Подзаголовок -->
+                <TextBlock Text="Экологичная CRM-система" 
+                           FontSize="18" 
+                           Foreground="White"
+                           HorizontalAlignment="Center"
+                           TextAlignment="Center"
+                           Margin="0,0,0,20"/>
+
+                <!-- Преимущества -->
+                <StackPanel Margin="0,20,0,0">
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <TextBlock Text="✓" Foreground="White" FontSize="16" Margin="0,0,10,0"/>
+                        <TextBlock Text="Безопасный доступ" Foreground="White" FontSize="14"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <TextBlock Text="✓" Foreground="White" FontSize="16" Margin="0,0,10,0"/>
+                        <TextBlock Text="Удобное применение" Foreground="White" FontSize="14"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="✓" Foreground="White" FontSize="16" Margin="0,0,10,0"/>
+                        <TextBlock Text="Лучшие товары" Foreground="White" FontSize="14"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- Версия -->
+                <TextBlock Text="Версия 2.0 · Спорт-товары" 
+                           FontSize="12" 
+                           Foreground="#E6FFFFFF"
+                           HorizontalAlignment="Center"
+                           Margin="0,40,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Правая панель с формой авторизации -->
+        <Border Grid.Column="1" Background="White" Padding="40">
+            <StackPanel VerticalAlignment="Center">
+                <!-- Заголовок -->
+                <TextBlock Text="Авторизация" 
+                           FontSize="28" 
+                           FontWeight="Bold" 
+                           Foreground="#FF2D5016"
+                           Margin="0,0,0,30"/>
+
+                <!-- Поле логина -->
+                <TextBlock Text="Логин" Foreground="#FF2D5016"/>
+                <TextBox x:Name="txtUsername" 
+                         Style="{StaticResource {x:Type TextBox}}"
+                         Margin="0,0,0,20" Height="53">
+                    <TextBox.ToolTip>
+                        <ToolTip>
+                            Введите ваш логин
+                        </ToolTip>
+                    </TextBox.ToolTip>
+                </TextBox>
+
+                <!-- Поле пароля -->
+                <TextBlock Text="Пароль" Foreground="#FF2D5016"/>
+                <PasswordBox x:Name="txtPassword" 
+                             Style="{StaticResource {x:Type PasswordBox}}"
+                             Margin="0,0,0,30" Height="59">
+                    <PasswordBox.ToolTip>
+                        <ToolTip>
+                            Введите ваш пароль
+                        </ToolTip>
+                    </PasswordBox.ToolTip>
+                </PasswordBox>
+
+                <!-- Кнопка входа -->
+                <Button x:Name="btnLogin" 
+                        Content="🔐 Войти в систему" 
+                        Background="#FF4CAF50"
+                        Margin="0,0,0,15"
+                        Click="btnLogin_Click_1">
+                    <Button.Style>
+                        <Style TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Type Button}}">
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="{x:Type Button}">
+                                        <Border Background="{TemplateBinding Background}"
+                                                CornerRadius="8">
+                                            <ContentPresenter HorizontalAlignment="Center" 
+                                                              VerticalAlignment="Center"/>
+                                        </Border>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                            <Style.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Background" Value="#FF45A049"/>
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter Property="Background" Value="#FF2D5016"/>
+                                </Trigger>
+                                <Trigger Property="IsEnabled" Value="False">
+                                    <Setter Property="Background" Value="#FFB0B0B0"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+
+                <!-- Кнопка входа как гостя -->
+                <Button x:Name="btnGuest" 
+                        Content="👤 Вход для гостя" 
+                        Background="White"
+                        BorderThickness="2"
+                        BorderBrush="#FF4CAF50"
+                        Foreground="#FF2D5016"
+                        Margin="0,0,0,15"
+                        Click="BtnGuest_Click">
+                    <Button.Style>
+                        <Style TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Type Button}}">
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="{x:Type Button}">
+                                        <Border Background="{TemplateBinding Background}"
+                                                BorderBrush="{TemplateBinding BorderBrush}"
+                                                BorderThickness="{TemplateBinding BorderThickness}"
+                                                CornerRadius="8">
+                                            <ContentPresenter HorizontalAlignment="Center" 
+                                                              VerticalAlignment="Center"/>
+                                        </Border>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                            <Style.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Background" Value="#FFF1F8E9"/>
+                                    <Setter Property="Foreground" Value="#FF2D5016"/>
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter Property="Background" Value="#FFC8E6C9"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+
+                <!-- Разделитель -->
+                <Border Height="1" Background="#FFE0E0E0" Margin="0,20,0,20"/>
+
+                <!-- Дополнительные кнопки -->
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <Button x:Name="btnHelp" 
+                            Content="❓ Справка" 
+                            Background="Transparent"
+                            BorderThickness="0"
+                            FontSize="14"
+                            Height="35"
+                            Padding="10,5"
+                            Foreground="#FF4CAF50"
+                            Click="BtnHelp_Click">
+                        <Button.Style>
+                            <Style TargetType="Button">
+                                <Style.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Foreground" Value="#FF2D5016"/>
+                                        <Setter Property="TextBlock.TextDecorations" Value="Underline"/>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+
+                    <Rectangle Width="1" Height="20" Fill="#FFE0E0E0" Margin="10,0"/>
+
+                    <Button x:Name="btnAbout" 
+                            Content="ℹ️ О системе" 
+                            Background="Transparent"
+                            BorderThickness="0"
+                            FontSize="14"
+                            Height="35"
+                            Padding="10,5"
+                            Foreground="#FF4CAF50"
+                            Click="BtnAbout_Click">
+                        <Button.Style>
+                            <Style TargetType="Button">
+                                <Style.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Foreground" Value="#FF2D5016"/>
+                                        <Setter Property="TextBlock.TextDecorations" Value="Underline"/>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+                </StackPanel>
+
+                <!-- Подсказки -->
+                <StackPanel Margin="0,30,0,0">
+                    <TextBlock Text="Подсказки:" 
+                               FontSize="12" 
+                               Foreground="#FF757575"
+                               FontWeight="Bold"
+                               Margin="0,0,0,5"/>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,3">
+                        <TextBlock Text="• " Foreground="#FF4CAF50"/>
+                        <TextBlock Text="Enter" FontWeight="Bold" Foreground="#FF2D5016"/>
+                        <TextBlock Text=" - быстрый вход" Foreground="#FF757575"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,3">
+                        <TextBlock Text="• " Foreground="#FF4CAF50"/>
+                        <TextBlock Text="Esc" FontWeight="Bold" Foreground="#FF2D5016"/>
+                        <TextBlock Text=" - гостевой доступ" Foreground="#FF757575"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="• " Foreground="#FF4CAF50"/>
+                        <TextBlock Text="F1" FontWeight="Bold" Foreground="#FF2D5016"/>
+                        <TextBlock Text=" - вызов справки" Foreground="#FF757575"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- Информация -->
+                <TextBlock Text="🌿 Экологичная система управления 2024" 
+                           FontSize="11" 
+                           Foreground="#FF9E9E9E"
+                           HorizontalAlignment="Center"
+                           Margin="0,40,0,0"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

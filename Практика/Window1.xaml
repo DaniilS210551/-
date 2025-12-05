@@ -1,0 +1,333 @@
+﻿<Window x:Class="Практика.Window1"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Практика"
+        mc:Ignorable="d"
+        Title="Панель администратора" Height="671" Width="1000"
+        WindowStartupLocation="CenterScreen"
+        Closing="Window_Closing">
+
+    <Window.Resources>
+        <!-- Стили для кнопок -->
+        <Style x:Key="PrimaryButtonStyle" TargetType="Button">
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="Background" Value="#FF4CAF50"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="6">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                              VerticalAlignment="Center"
+                                              Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#FF45A049"/>
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Background" Value="#FF2D5016"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="SecondaryButtonStyle" BasedOn="{StaticResource PrimaryButtonStyle}" TargetType="Button">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#FF2D5016"/>
+            <Setter Property="BorderBrush" Value="#FF4CAF50"/>
+            <Setter Property="BorderThickness" Value="2"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#FFF1F8E9"/>
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Background" Value="#FFC8E6C9"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="DangerButtonStyle" BasedOn="{StaticResource PrimaryButtonStyle}" TargetType="Button">
+            <Setter Property="Background" Value="#FFE53935"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#FFD32F2F"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Стили для текстовых полей -->
+        <Style TargetType="TextBox">
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#FF2D5016"/>
+            <Setter Property="BorderBrush" Value="#FF4CAF50"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="8"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+
+        <Style TargetType="PasswordBox">
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#FF2D5016"/>
+            <Setter Property="BorderBrush" Value="#FF4CAF50"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="8"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+
+        <Style TargetType="ComboBox">
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#FF2D5016"/>
+            <Setter Property="BorderBrush" Value="#FF4CAF50"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="8"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+
+        <!-- Стили для меток -->
+        <Style TargetType="Label">
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Foreground" Value="#FF2D5016"/>
+        </Style>
+
+        <!-- Стиль для DataGrid -->
+        <Style TargetType="DataGrid">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#FF2D5016"/>
+            <Setter Property="BorderBrush" Value="#FF4CAF50"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+            <Setter Property="AlternatingRowBackground" Value="#FFF1F8E9"/>
+            <Setter Property="RowBackground" Value="White"/>
+            <Setter Property="HeadersVisibility" Value="Column"/>
+            <Setter Property="CanUserAddRows" Value="False"/>
+            <Setter Property="CanUserDeleteRows" Value="False"/>
+            <Setter Property="CanUserReorderColumns" Value="True"/>
+            <Setter Property="CanUserResizeColumns" Value="True"/>
+            <Setter Property="CanUserSortColumns" Value="True"/>
+            <Setter Property="SelectionMode" Value="Single"/>
+            <Setter Property="SelectionUnit" Value="FullRow"/>
+            <Setter Property="AutoGenerateColumns" Value="False"/>
+        </Style>
+
+        <Style TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="#FF4CAF50"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Height" Value="35"/>
+        </Style>
+
+        <Style TargetType="DataGridCell">
+            <Setter Property="BorderBrush" Value="#FFE0E0E0"/>
+            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+            <Setter Property="Padding" Value="10,8"/>
+            <Style.Triggers>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="#FFC8E6C9"/>
+                    <Setter Property="Foreground" Value="#FF2D5016"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Grid Background="White">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок и информация о пользователе -->
+        <Border Grid.Row="0" Background="#FF4CAF50" Padding="15">
+            <StackPanel>
+                <Label x:Name="lblWelcome" Content="🌿 Панель администратора" 
+                       FontSize="20" FontWeight="Bold" Foreground="White" 
+                       HorizontalAlignment="Center"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,5,0,0">
+                    <Label x:Name="lblRole" Content="Роль: Администратор" 
+                           FontSize="14" Foreground="#E6FFFFFF"/>
+                    <Label Content="•" Foreground="#E6FFFFFF" Margin="10,0"/>
+                    <Label x:Name="lblStatus" Content="Статус: Активен" 
+                           FontSize="14" Foreground="#E6FFFFFF"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- Панель управления -->
+        <Border Grid.Row="1" Background="#FFF1F8E9" Padding="12">
+            <WrapPanel>
+                <Button x:Name="BtnRefresh" Content="🔄 Обновить" 
+                        Style="{StaticResource SecondaryButtonStyle}"
+                        Click="BtnRefresh_Click" 
+                        ToolTip="Обновить список пользователей"/>
+                <Button x:Name="BtnExport" Content="📁 Экспорт в CSV" 
+                        Style="{StaticResource SecondaryButtonStyle}"
+                        Click="BtnExport_Click"
+                        ToolTip="Экспортировать данные в CSV файл"/>
+                <Button x:Name="BtnChangePassword" Content="🔐 Сменить пароль" 
+                        Style="{StaticResource SecondaryButtonStyle}"
+                        Click="BtnChangePassword_Click" 
+                        ToolTip="Сменить пароль текущего пользователя"/>
+                <Button x:Name="BtnLogout" Content="🚪 Выход" 
+                        Style="{StaticResource DangerButtonStyle}"
+                        Click="BtnLogout_Click" 
+                        ToolTip="Выйти из панели администратора"/>
+            </WrapPanel>
+        </Border>
+
+        <!-- Поиск -->
+        <Border Grid.Row="2" Padding="15" Background="White">
+            <StackPanel>
+                <Label Content="🔍 Поиск пользователей:" 
+                       FontWeight="Bold" FontSize="15"/>
+                <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                    <TextBox x:Name="txtSearch" Width="350" 
+                             ToolTip="Введите логин, ФИО или роль для поиска"
+                             VerticalContentAlignment="Center"/>
+                    <Button x:Name="BtnSearch" Content="Найти" 
+                            Style="{StaticResource PrimaryButtonStyle}"
+                            Margin="10,0,0,0" Padding="15,8"
+                            Click="BtnSearch_Click"/>
+                    <Button x:Name="BtnClearSearch" Content="Очистить" 
+                            Style="{StaticResource SecondaryButtonStyle}"
+                            Margin="10,0,0,0" Padding="15,8"
+                            Click="BtnClearSearch_Click"
+                            ToolTip="Очистить поле поиска"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- Список пользователей -->
+        <Border Grid.Row="3" Margin="15,5,15,5" Background="White" 
+                BorderBrush="#FFE0E0E0" BorderThickness="1" CornerRadius="4">
+            <DataGrid x:Name="dgUsers" 
+                  SelectionChanged="DgUsers_SelectionChanged" 
+                  IsReadOnly="True" Margin="-1,0,0,0">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="ID" Binding="{Binding id}" Width="60"/>
+                    <DataGridTextColumn Header="Логин" Binding="{Binding логин}" Width="180"/>
+                    <DataGridTextColumn Header="ФИО" Binding="{Binding фио}" Width="280"/>
+                    <DataGridTextColumn Header="Роль" Binding="{Binding роль}" Width="140"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+
+        <!-- Статистика -->
+        <Border Grid.Row="4" Background="#FFF1F8E9" Padding="12">
+            <StackPanel Orientation="Horizontal">
+                <StackPanel Orientation="Horizontal" Margin="0,0,20,0">
+                    <TextBlock Text="👥" FontSize="18" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                    <Label x:Name="lblUserCount" Content="Пользователей: 0" 
+                           FontWeight="Bold" FontSize="14"/>
+                </StackPanel>
+                <Separator Width="2" Background="#FFC8E6C9" Margin="0,5"/>
+                <StackPanel Orientation="Horizontal" Margin="20,0">
+                    <TextBlock Text="✅" FontSize="18" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                    <Label x:Name="lblSelectedUser" Content="Выбран: -" 
+                           FontSize="14" Foreground="#FF2D5016"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- Панель управления пользователями -->
+        <Border Grid.Row="5" Background="White" Padding="15" 
+                BorderBrush="#FF4CAF50" BorderThickness="1,0,0,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="2"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Управление выбранным пользователем -->
+                <Border Grid.Column="0" Padding="0,0,15,0">
+                    <StackPanel>
+                        <Label Content="🛠️ Управление выбранным пользователем:" 
+                               FontWeight="Bold" FontSize="15" Margin="0,0,0,10"/>
+                        <WrapPanel>
+                            <Button x:Name="BtnEditUser" Content="✏️ Редактировать" 
+                                    Style="{StaticResource PrimaryButtonStyle}"
+                                    Click="BtnEditUser_Click"
+                                    ToolTip="Редактировать выбранного пользователя"/>
+                            <Button x:Name="BtnDeleteUser" Content="🗑️ Удалить" 
+                                    Style="{StaticResource DangerButtonStyle}"
+                                    Margin="10,0,0,0"
+                                    Click="BtnDeleteUser_Click"
+                                    ToolTip="Удалить выбранного пользователя"/>
+                        </WrapPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Разделитель -->
+                <Border Grid.Column="1" Background="#FFC8E6C9" Margin="0,10"/>
+
+                <!-- Добавление нового пользователя -->
+                <Border Grid.Column="2" Padding="15,0,0,0">
+                    <StackPanel>
+                        <Label Content="➕ Добавление нового пользователя:" 
+                               FontWeight="Bold" FontSize="15" Margin="0,0,0,10"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <!-- Первая строка -->
+                            <TextBox x:Name="txtNewLogin" Grid.Column="0" Grid.Row="0" 
+                                     Margin="0,0,5,5" ToolTip="Логин нового пользователя"
+                                     VerticalContentAlignment="Center"/>
+                            <PasswordBox x:Name="txtNewPassword" Grid.Column="1" Grid.Row="0" 
+                                         Margin="5,0,5,5" ToolTip="Пароль"
+                                         VerticalContentAlignment="Center"/>
+
+                            <!-- Вторая строка -->
+                            <TextBox x:Name="txtNewFIO" Grid.Column="0" Grid.Row="1" Grid.ColumnSpan="2"
+                                     Margin="0,5,5,0" ToolTip="ФИО пользователя"
+                                     VerticalContentAlignment="Center"/>
+
+                            <ComboBox x:Name="cmbNewRole" Grid.Column="2" Grid.Row="1"
+                                     Margin="5,5,5,0" ToolTip="Роль пользователя"
+                                     VerticalContentAlignment="Center">
+                                <ComboBoxItem Content="Администратор"/>
+                                <ComboBoxItem Content="Менеджер"/>
+                                <ComboBoxItem Content="Клиент"/>
+                            </ComboBox>
+
+                            <Button x:Name="BtnAddUser" Grid.Column="3" Grid.Row="0" Grid.RowSpan="2"
+                                    Content="Добавить" Style="{StaticResource PrimaryButtonStyle}"
+                                    Margin="10,0,0,0" Padding="15,10"
+                                    Click="BtnAddUser_Click"
+                                    ToolTip="Добавить нового пользователя"/>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
